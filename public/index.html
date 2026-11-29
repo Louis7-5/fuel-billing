@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prepaid Fuel Pilot</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/fuel-math.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span class="mark">P</span><div><strong>PREPAID FUEL</strong><small>Station pilot</small></div></div>
+    <div id="account"></div>
+  </header>
+  <div id="startup-loading" class="startup-loading" role="status">Checking setup and loading the app…</div>
+  <div class="app-shell guest" id="app-shell" hidden>
+    <nav class="side-nav" aria-label="Main navigation" hidden>
+      <p class="nav-title">MENU</p>
+      <a href="#home" data-view="home">Home</a>
+      <a href="#attendant" data-view="attendant" id="attendant-nav" hidden>Attendant</a>
+      <a href="#manager" data-view="manager" id="manager-nav" hidden>Station dashboard</a>
+      <a href="#buy" data-view="buy">Buy fuel</a>
+      <a href="#payment" data-view="payment">Payment</a>
+      <a href="#history" data-view="history">Transaction history</a>
+      <a href="#about" data-view="about">About us</a>
+      <a href="#contact" data-view="contact">Contact us</a>
+      <a href="#account" data-view="account">My account</a>
+      <a href="#admin" data-view="admin" id="admin-nav" hidden>Administration</a>
+      <a href="#reports" data-view="reports" class="admin-nav" hidden>Reports &amp; exports</a>
+      <a href="#loyalty" data-view="loyalty" class="admin-nav" hidden>Loyalty program</a>
+      <a href="#catalog-admin" data-view="catalog-admin" class="admin-nav" hidden>Stations &amp; packages</a>
+      <a href="#staff" data-view="staff" class="admin-nav" hidden>Staff accounts</a>
+      <a href="#refunds" data-view="refunds" class="admin-nav" hidden>Refunds</a>
+      <a href="#audit" data-view="audit" class="admin-nav" hidden>Audit log</a>
+    </nav>
+    <main>
+      <div id="message" role="status" aria-live="polite"></div>
+      <section id="view-setup" hidden>
+        <section class="panel setup-panel">
+          <p class="eyebrow">WELCOME · FIRST-TIME SETUP</p>
+          <h1>Set up your administrator account</h1>
+          <p>This app needs an administrator before customers can use the site. Create the first admin account here. This setup is available only from this computer and closes after the account is created.</p>
+          <form id="setup-admin-form">
+            <label>Your name<input name="fullName" autocomplete="name" maxlength="120" required></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+265..." required></label>
+            <label>Admin username<input name="username" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z][A-Za-z0-9._-]{2,31}" required></label>
+            <p class="hint">Use 3–32 characters, starting with a letter. Letters, numbers, dots, underscores and hyphens are allowed.</p>
+            <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+            <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+            <button type="submit">Create administrator</button>
+          </form>
+          <p id="setup-success" class="setup-success" role="status" hidden></p>
+          <p class="hint">After setup, you’ll return to the public home page. Admin sign-in is available at <a href="/admin">/admin</a>.</p>
+        </section>
+      </section>
+      <section id="view-home">
+        <section class="home-hero">
+          <div class="hero-copy">
+            <p class="hero-kicker"><span></span> FUEL &amp; VEHICLE CARE</p>
+            <h1>More ready for<br><em>the road ahead.</em></h1>
+            <p>Explore fuel package previews and discover everyday vehicle care, all in one place. No account needed to browse.</p>
+            <div class="home-actions">
+              <a class="button-link hero-primary" href="#buy">Explore fuel packages <span aria-hidden="true">&rarr;</span></a>
+              <a class="button-link hero-secondary" href="#account" id="home-signin">Sign in</a>
+            </div>
+            <p class="hero-note">PREPAID FUEL PILOT <span aria-hidden="true">&bull;</span> EXPLORE AT YOUR OWN PACE</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <svg viewBox="0 0 310 300" focusable="false">
+              <path d="M56 207c35-66 77-98 116-89 40 10 54 42 94 27" fill="none" stroke="#88c394" stroke-width="2" stroke-dasharray="4 8"/>
+              <circle cx="158" cy="147" r="106" fill="#d2e8cc"/>
+              <circle cx="158" cy="147" r="83" fill="#eaf4e5"/>
+              <path d="M65 220h183" stroke="#9dbca0" stroke-width="5" stroke-linecap="round"/>
+              <rect x="91" y="95" width="77" height="125" rx="12" fill="#08613b"/>
+              <rect x="103" y="108" width="53" height="46" rx="6" fill="#eaf4e5"/>
+              <path d="M119 137c0-7 11-18 11-18s11 11 11 18a11 11 0 0 1-22 0Z" fill="#09834b"/>
+              <rect x="105" y="171" width="48" height="6" rx="3" fill="#91c5a0"/>
+              <path d="M168 119h9c11 0 14 8 14 17v43c0 11 6 16 13 16s12-5 12-14v-41l-10-10v-14l12 10" fill="none" stroke="#08613b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M207 107v13l14 11 8-7-11-17Z" fill="#08613b"/>
+              <path d="M200 178h25l8 13v29h-46v-30Z" fill="#e6af42"/>
+              <path d="M198 178v-10h18v10" fill="#c99530"/>
+              <rect x="193" y="193" width="34" height="18" rx="3" fill="#fff3cd"/>
+              <path d="M209 197c-3 4-5 6-5 8a5 5 0 0 0 10 0c0-2-2-4-5-8Z" fill="#c99225"/>
+              <circle cx="76" cy="99" r="7" fill="#e6af42"/><circle cx="245" cy="87" r="4" fill="#86bc8f"/>
+            </svg>
+            <div class="art-caption"><span class="art-caption-dot"></span> Ready for the journey</div>
+          </div>
+        </section>
+        <div class="home-pilot-note"><strong>Pilot preview</strong><span>Fuel payments, vouchers and redemption are not available yet. No payment will be taken.</span></div>
+        <section class="home-section">
+          <div class="home-section-heading"><div><p class="eyebrow">FOR YOUR JOURNEY</p><h2>More than a fuel stop.</h2></div><p>A little care goes a long way. Explore common vehicle care categories alongside our fuel preview.</p></div>
+          <div class="care-grid">
+            <article class="care-card oil-card"><span class="care-number">01 / ENGINE CARE</span><div class="care-icon oil-icon" aria-hidden="true">&#9670;</div><h3>Engine oils</h3><p>Explore the essentials that help keep your engine running smoothly.</p><span class="care-tag">Vehicle care</span></article>
+            <article class="care-card"><span class="care-number">02 / DRIVE CARE</span><div class="care-icon" aria-hidden="true">&#9881;</div><h3>Transmission fluids</h3><p>Discover fluids used to care for your vehicle's transmission.</p><span class="care-tag">Vehicle care</span></article>
+            <article class="care-card"><span class="care-number">03 / EVERYDAY CARE</span><div class="care-icon" aria-hidden="true">&#10022;</div><h3>Vehicle essentials</h3><p>Get to know the products that support regular vehicle care.</p><span class="care-tag">Vehicle care</span></article>
+          </div>
+          <p class="home-disclaimer">Illustrative categories only. Products, prices and stock are not configured; check availability with the station.</p>
+        </section>
+        <section class="home-station">
+          <div><p class="eyebrow">THE LOCAL CONNECTION</p><h2>Your journey starts here.</h2><p id="home-station-details" role="status">Loading participating stations...</p><p class="hint">Station participation is subject to approval.</p></div>
+          <a class="button-link secondary-link" href="#buy">See station &amp; fuel options <span aria-hidden="true">&rarr;</span></a>
+        </section>
+        <section class="home-account" id="home-guest-actions">
+          <div><p class="eyebrow">WHEN YOU'RE READY</p><h2>Make it yours.</h2><p>Create an account to access your transaction history and receipts when the service is available.</p></div>
+          <a class="button-link" href="#account" id="home-register">Create an account <span aria-hidden="true">&rarr;</span></a>
+        </section>
+        <section class="home-station">
+          <div><p class="eyebrow">GET TO KNOW US</p><h2>A simpler journey, together.</h2><p>Learn about the prepaid fuel pilot or find out how to get in touch.</p></div>
+          <div class="item-actions"><a class="button-link secondary-link" href="#about">About us</a><a class="button-link secondary-link" href="#contact">Contact us</a></div>
+        </section>
+      </section>
+      <section id="view-about" hidden>
+        <section class="intro"><p class="eyebrow">ABOUT THE PILOT</p><h1>Fuel for the road ahead.</h1>
+          <p>We are developing a simpler way to explore and eventually prepay for fuel at participating stations.</p></section>
+        <section class="panel"><h2>How it is intended to work</h2>
+          <div class="care-grid">
+            <article class="care-card"><span class="care-number">01 / EXPLORE</span><h3>Choose your fuel</h3><p>Browse stations and compare petrol and diesel packages without an account.</p></article>
+            <article class="care-card"><span class="care-number">02 / PREPARE</span><h3>Review your choice</h3><p>Create an account or sign in to review your selection and payment options.</p></article>
+            <article class="care-card"><span class="care-number">03 / IN FUTURE</span><h3>Fuel with confidence</h3><p>Once connected, verified payments and one-time vouchers are intended to support station redemption.</p></article>
+          </div>
+          <p class="hint">This is a development preview. Payments, voucher issuance and real redemption are not available.</p>
+        </section>
+        <section class="panel"><h2>Good to know</h2>
+          <details><summary>Can I browse without an account?</summary><p>Yes. Explore the catalogue first, then sign in or register to review your choice.</p></details>
+          <details><summary>Can I pay or redeem a voucher now?</summary><p>Not yet. Payment and real redemption are not connected in this preview.</p></details>
+          <details><summary>Are vehicle-care products available to buy here?</summary><p>The categories are illustrative; stock and prices are not configured.</p></details>
+        </section>
+      </section>
+      <section id="view-contact" hidden>
+        <section class="intro"><p class="eyebrow">CONTACT US</p><h1>We're here for the journey.</h1>
+          <p>Contact details for this pilot have not yet been provided. Please check back for verified support information.</p></section>
+        <section class="panel"><h2>Participating station</h2><p id="contact-station-details">Loading station information...</p>
+          <p class="hint">Station participation is subject to approval. This page does not send messages or provide a support channel yet.</p></section>
+      </section>
+      <section id="view-buy" hidden>
+        <section class="intro">
+          <p class="eyebrow">PREPAID FUEL PILOT</p>
+          <h1>Fuel made simpler.</h1>
+          <p>Explore fuel packages and estimate litres for a custom amount. Payment is not yet available.</p>
+        </section>
+        <section class="notice"><strong>Setup in progress</strong><span>Purchases, vouchers and redemption are not available yet. No payments can be taken.</span></section>
+      <form id="selection-form">
+        <section class="panel">
+          <div class="section-title"><div><p class="eyebrow">WHERE TO FUEL</p><h2>Pilot stations</h2></div></div>
+          <p>Station participation is subject to approval.</p>
+          <fieldset>
+            <legend>Choose a station</legend>
+            <div id="stations" class="cards"></div>
+          </fieldset>
+        </section>
+        <section class="panel">
+          <div class="section-title"><div><p class="eyebrow">CHOOSE YOUR FUEL</p><h2>Fuel packages</h2></div></div>
+          <fieldset>
+            <legend>Choose fuel type</legend>
+            <div id="grades" class="fuel-types"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Choose how to buy</legend>
+            <div class="fuel-types">
+              <label class="card choice"><input type="radio" name="mode" value="fixed" checked><span><strong>Fixed-litre package</strong></span></label>
+              <label class="card choice"><input type="radio" name="mode" value="custom"><span><strong>Custom MWK amount</strong></span></label>
+            </div>
+          </fieldset>
+          <fieldset id="fixed-selection">
+            <legend>Choose a fixed-litre package</legend>
+            <div id="packages" class="cards"></div>
+          </fieldset>
+          <div id="custom-selection" hidden>
+            <label>Fuel amount (MWK)<input id="custom-amount" name="amount" type="text" inputmode="decimal" maxlength="11" autocomplete="off" placeholder="e.g. 10000"></label>
+            <p id="custom-estimate" class="estimate" aria-live="polite"></p>
+            <p class="hint">Estimated litres are rounded down to 3 decimal places. This is not a guaranteed quote.</p>
+          </div>
+          <button type="submit" id="review-button" disabled>Review and continue</button>
+          <p class="hint">Select a station, fuel type and package or amount to continue.</p>
+        </section>
+      </form>
+      </section>
+      <section id="view-payment" hidden>
+        <div class="panel" id="payment-empty">
+          <p class="eyebrow">PAYMENT</p>
+          <h1>Review and pay</h1>
+          <p>Choose your fuel first to review your selection here.</p>
+          <a class="button-link" href="#buy">Choose fuel</a>
+        </div>
+        <section class="panel" id="review" aria-live="polite" hidden>
+          <p class="eyebrow">PAYMENT</p>
+          <h1>Review your selection</h1>
+          <dl id="review-details"></dl>
+          <p class="hint">This is a preview, not an order. Prices must be confirmed before purchasing.</p>
+          <fieldset>
+            <legend>Choose a payment method for preview</legend>
+            <p class="hint">These methods are not connected yet and cannot process payments.</p>
+            <div class="cards">
+              <label class="card choice"><input type="radio" name="payment" value="Airtel Money"><span><strong>Airtel Money</strong><span>Not connected</span></span></label>
+              <label class="card choice"><input type="radio" name="payment" value="TNM Mpamba"><span><strong>TNM Mpamba</strong><span>Not connected</span></span></label>
+              <label class="card choice"><input type="radio" name="payment" value="Card"><span><strong>Card</strong><span>Not connected</span></span></label>
+            </div>
+          </fieldset>
+          <div class="payment-actions">
+            <button type="button" disabled>Payment unavailable</button>
+            <a class="button-link secondary-link" href="#buy">Change selection</a>
+          </div>
+          <p class="hint">The payment gateway is not yet configured. No payment will be taken.</p>
+        </section>
+      </section>
+      <section class="panel" id="view-account" hidden>
+        <div id="auth-content"></div>
+      </section>
+      <section id="view-attendant" hidden>
+        <section class="panel">
+          <p class="eyebrow">ATTENDANT PORTAL</p>
+          <h1>Forecourt attendant</h1>
+          <p>Assigned station</p>
+          <div id="attendant-station" class="card" role="status" aria-live="polite"></div>
+        </section>
+        <section class="notice"><strong>Not operational</strong><span>Real voucher validation and redemption are unavailable. Do not dispense fuel based on this screen.</span></section>
+        <section class="panel">
+          <h2>Real voucher verification</h2>
+          <p>Online payment verification and operational redemption are not connected.</p>
+          <button type="button" disabled>Scan customer QR code</button>
+          <fieldset disabled>
+            <legend>Or enter voucher details</legend>
+            <label>Voucher reference<input type="text"></label>
+            <label>Backup PIN<input type="password" inputmode="numeric"></label>
+          </fieldset>
+          <button type="button" disabled>Validate voucher</button>
+        </section>
+        <section class="panel" id="test-attendant" hidden>
+          <h2>Test voucher verification</h2>
+          <p class="hint">Synthetic test records only. Never dispense fuel using this screen.</p>
+          <button type="button" id="test-scan">Scan test QR</button>
+          <button type="button" id="test-stop-scan" class="secondary" hidden>Stop camera</button>
+          <video id="test-camera" playsinline muted hidden></video>
+          <p id="test-scan-status" role="status"></p>
+          <form id="test-voucher-form">
+            <label>Voucher reference<input name="reference" maxlength="120" required autocomplete="off"></label>
+            <label>Backup PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" minlength="6" maxlength="12" required autocomplete="off"></label>
+            <button type="submit">Verify test voucher</button>
+          </form>
+          <h3>Your test reservations</h3>
+          <div id="test-attendant-reservations" class="cards"></div>
+        </section>
+      </section>
+      <section id="view-manager" hidden>
+        <section class="panel">
+          <p class="eyebrow">STATION MANAGER</p>
+          <h1>Station dashboard</h1>
+          <div id="manager-station" role="status" aria-live="polite"></div>
+        </section>
+        <section class="notice"><strong>Development only</strong><span>Payments and redemption are not connected. Do not use these figures to reconcile real fuel or money.</span></section>
+        <section class="panel">
+          <h2>Today at your station</h2>
+          <p class="hint">Malawi time. Sales are gross matched payment records; refunds are not deducted. Refreshes every 30 seconds.</p>
+          <div id="manager-summary" class="dashboard-grid"></div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">STATION INSIGHTS</p><h2>Last 7 completed days</h2>
+          <p class="hint">Malawi time. Sales are gross matched payment records; redemptions are recorded voucher volumes. Neither is connected to real operations.</p>
+          <div id="manager-analytics-status" role="status" aria-live="polite"></div>
+          <div class="analytics-grid">
+            <section><h3>Recorded sales</h3><div id="manager-sales-chart"></div></section>
+            <section><h3>Recorded voucher litres</h3><div id="manager-redemptions-chart"></div></section>
+          </div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">FUEL OUTLOOK</p><h2>Estimated stock duration</h2>
+          <p class="hint">Based on the latest manually entered tank reading and the average total daily dispensing over recorded days in the last 7 completed days. It does not account for deliveries or changes in demand. Re-measure after a delivery. Not a live tank reading or a guarantee; never use this pilot to make operational decisions.</p>
+          <div id="manager-forecast" class="dashboard-grid"></div>
+          <div class="analytics-grid forecast-forms">
+            <form id="stock-form"><h3>Record current tank reading</h3>
+              <label>Fuel type<select name="grade"><option value="petrol">Petrol</option><option value="diesel">Diesel</option></select></label>
+              <label>Measured litres<input name="litres" type="text" inputmode="decimal" maxlength="12" placeholder="e.g. 12000.500" required></label>
+              <button type="submit">Save tank reading</button>
+            </form>
+            <form id="usage-form"><h3>Record a completed day's total</h3>
+              <p class="hint">Include all pump sales, not just prepaid vouchers. Enter 0 for a known zero; leave missing days unrecorded.</p>
+              <label>Fuel type<select name="grade"><option value="petrol">Petrol</option><option value="diesel">Diesel</option></select></label>
+              <label>Completed date (Malawi time)<input name="date" type="date" required></label>
+              <label>Total litres dispensed<input name="litres" type="text" inputmode="decimal" maxlength="12" placeholder="e.g. 1500.000" required></label>
+              <button type="submit">Save daily total</button>
+            </form>
+          </div>
+          <h3>Daily dispensing entered by manager</h3><div id="manager-usage-chart"></div>
+        </section>
+        <section class="panel"><h2>Voucher statuses</h2><div id="manager-vouchers" class="cards"></div></section>
+        <section class="panel"><h2>Recent attendant activity</h2><p class="hint">Recorded redemptions only; scanning and redemption are not yet available.</p><div id="manager-activity" class="cards"></div></section>
+        <section class="panel" id="test-manager" hidden><h2>Test reservations</h2>
+          <p class="hint">Test only. Release a reservation only after confirming that no fuel was dispensed. Reservations do not expire automatically.</p>
+          <div id="test-manager-reservations" class="cards"></div>
+        </section>
+      </section>
+    <section id="view-history" hidden>
+    <div class="panel" id="history-guest">
+      <p class="eyebrow">YOUR ACCOUNT</p>
+      <h1>Transaction history</h1>
+      <p id="history-guest-message">Sign in to see your transactions and receipts.</p>
+      <a href="#account" class="button-link" id="history-signin">Sign in</a>
+    </div>
+    <section class="panel" id="customer-area" hidden>
+      <p class="eyebrow">YOUR ACCOUNT</p>
+      <h2>Transaction history</h2>
+      <p>View your orders, receipts and fuel vouchers here. The first page refreshes every 30 seconds.</p>
+      <section class="loyalty-card" aria-labelledby="customer-loyalty-heading">
+        <h2 id="customer-loyalty-heading">Fuel loyalty</h2>
+        <div id="customer-loyalty" class="cards" role="status" aria-live="polite"></div>
+      </section>
+      <div id="history-status" class="hint" role="status" aria-live="polite"></div>
+      <div id="history-list" class="cards"></div>
+      <button type="button" class="secondary history-more" id="history-more" hidden>Load more transactions</button>
+      <section id="receipt" class="receipt" aria-live="polite" hidden>
+        <p class="eyebrow">CUSTOMER RECEIPT</p>
+        <h2>Payment receipt &amp; voucher</h2>
+        <div id="receipt-content"></div>
+        <p class="hint">A voucher must be verified online by the station before fuel is dispensed.</p>
+        <div class="receipt-actions no-print">
+          <button type="button" id="receipt-print">Print receipt</button>
+          <button type="button" class="secondary" id="receipt-close">Close</button>
+        </div>
+      </section>
+      </section>
+    </section>
+    <section id="view-admin-login" hidden>
+      <section class="panel">
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>Administrator sign in</h1>
+        <p>Sign in with an administrator username or phone number to configure stations, packages, pricing, voucher validity and staff, and review recorded payments, refunds and audit events.</p>
+        <form id="admin-login-form">
+          <label>Administrator username or phone number<input name="identifier" type="text" autocomplete="username" placeholder="Username or +265..." required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" minlength="12" required></label>
+          <button type="submit">Sign in to administration</button>
+        </form>
+        <p class="hint">Payment processing and provider reconciliation are not connected in this development preview.</p>
+      </section>
+    </section>
+    <section id="admin" hidden>
+      <section class="panel"><p class="eyebrow">PLATFORM ADMINISTRATOR</p><h1>Administration dashboard</h1>
+        <p>System-wide snapshot of currently available prepaid vouchers, station fuel forecasts and loyalty progress. Configure stations, packages, prices, validity and staff, or open reports and exports using the administration navigation.</p>
+      </section>
+      <section class="notice"><strong>Development only</strong><span>Payment verification and redemption are not connected. These records are not a substitute for provider or station reconciliation.</span></section>
+      <section class="panel"><h2>System overview</h2><div id="admin-summary" class="dashboard-grid"></div></section>
+      <section class="panel"><h2>Prepaid vouchers awaiting redemption</h2><p class="hint">Only matched, confirmed payment records with an active, unexpired voucher are listed. Reservation status is based on stored reservations.</p><div id="admin-prepaid" class="cards"></div></section>
+      <section class="panel"><h2>Station fuel forecasts</h2><p class="hint">Forecasts use current manager-entered stock and at least three completed daily usage records from the last seven days. They are estimates, not live tank readings.</p><div id="admin-forecast" class="dashboard-grid"></div></section>
+      <section class="panel"><h2>Recent payment records</h2><p class="hint">Last 50 records. Check provider references and amounts externally.</p><div id="admin-payments" class="cards"></div></section>
+    </section>
+    <section id="view-reports" hidden>
+      <section class="panel"><p class="eyebrow">ADMINISTRATION</p><h1>Reports &amp; exports</h1>
+        <p>Choose a period up to 366 days. Reports include matched paid orders, reservations, recorded redemptions, manager-entered usage, forecasts, loyalty progress, refunds and audit events.</p>
+        <p class="hint">These are stored records, not payment-provider reconciliation. Forecasts are based on manager-entered data.</p>
+        <form id="report-form" class="report-form">
+          <label>From<input type="date" name="from" required></label>
+          <label>To<input type="date" name="to" required></label>
+          <button type="submit">Load report</button>
+        </form>
+        <div id="report-status" class="hint" role="status" aria-live="polite"></div>
+        <div id="report-summary" class="dashboard-grid"></div>
+        <div id="report-exports" class="report-actions" hidden>
+          <button type="button" data-export="word">Export Word (.docx)</button>
+          <button type="button" data-export="excel">Export Excel (.xlsx)</button>
+          <button type="button" data-export="pdf">Export PDF</button>
+        </div>
+      </section>
+    </section>
+    <section id="view-loyalty" hidden>
+      <section class="panel"><p class="eyebrow">ADMINISTRATION</p><h1>Loyalty program</h1>
+        <p>Points are calculated from matched, confirmed paid orders only. Each change creates a new effective-dated rule version and does not change points earned under earlier rules.</p>
+        <form id="loyalty-form" class="loyalty-form">
+          <label class="checkbox"><input name="active" type="checkbox"> Program active</label>
+          <label>Points earned per paid litre<input name="pointsPerLitre" type="number" min="1" max="1000000" step="1" required></label>
+          <label>Points needed for a reward<input name="thresholdPoints" type="number" min="1" max="1000000000" step="1" required></label>
+          <label>Reward fuel amount (litres)<input name="rewardLitres" type="number" min="0.001" max="10000000" step="0.001" required></label>
+          <button type="submit">Save loyalty settings</button>
+        </form>
+        <p class="notice"><strong>Reward claims are disabled.</strong><span>Payments, voucher issuance and loyalty redemption are not operational. No free-fuel vouchers can be issued from this dashboard.</span></p>
+        <p id="loyalty-status" class="hint" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel"><h2>Customer progress</h2><p class="hint">Balances are based on verified payment records and the effective rules for each order. Only customers with points appear.</p><div id="loyalty-progress" class="cards"></div></section>
+    </section>
+    <section class="panel admin" id="view-catalog-admin" hidden>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h2>Set up the catalogue</h2>
+      <p>Use approved station details and pricing only. Removed packages can be restored; past transactions are preserved.</p>
+      <div class="admin-grid">
+        <form id="station-form">
+          <h3>Station details</h3>
+          <label>Station code<input name="code" maxlength="120" required></label>
+          <label>Station name<input name="name" maxlength="120" required></label>
+          <label>Location<input name="location" maxlength="120" required></label>
+          <label class="checkbox"><input name="active" type="checkbox" checked> Active</label>
+          <button type="submit">Save station</button>
+          <button type="button" class="secondary" data-reset="station-form">Clear</button>
+        </form>
+        <form id="package-form">
+          <h3>Package details</h3>
+          <label>Package name<input name="name" maxlength="120" required></label>
+          <label>Fuel grade<input name="grade" maxlength="120" required></label>
+          <label>Litres<input name="litres" type="number" min="1" max="2147483647" required></label>
+          <label>Price (tambala)<input name="priceTambala" type="number" min="1" max="2147483647" required></label>
+          <label>Validity (hours)<input name="validityHours" type="number" min="1" max="2147483647" required></label>
+          <label class="checkbox"><input name="active" type="checkbox" checked> Active</label>
+          <button type="submit">Save package</button>
+          <button type="button" class="secondary" data-reset="package-form">Clear</button>
+        </form>
+        <form id="rate-form">
+          <h3>Price per litre for custom estimates</h3>
+          <label>Fuel grade<select name="grade"><option value="petrol">Petrol</option><option value="diesel">Diesel</option></select></label>
+          <label>Price per litre (tambala)<input name="priceTambala" type="number" min="1" max="2147483647" required></label>
+          <p class="hint">This does not change fixed-package prices.</p>
+          <button type="submit">Save rate</button>
+        </form>
+      </div>
+      <h3>Manage existing items</h3>
+      <div id="admin-items" class="cards"></div>
+    </section>
+    <section id="view-staff" hidden>
+      <section class="panel">
+        <p class="eyebrow">ADMINISTRATION</p><h1>Staff accounts</h1>
+        <p>Manage station managers and attendants. Editing an account signs out its existing sessions.</p>
+        <form id="staff-form">
+          <label>Full name<input name="fullName" maxlength="120" required></label>
+          <label>Phone number<input name="phone" type="tel" placeholder="+265..." required></label>
+          <label>Username<input name="username" autocomplete="off" minlength="3" maxlength="32" pattern="[A-Za-z][A-Za-z0-9._-]{2,31}" required></label>
+          <p class="hint">3–32 characters, starting with a letter; letters, numbers, dots, underscores and hyphens are allowed.</p>
+          <label>Role<select name="role"><option value="attendant">Fuel attendant</option><option value="manager">Station manager</option></select></label>
+          <label>Assigned station<select name="stationId" required></select></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12"></label>
+          <p class="hint">Required for new accounts. Leave blank when editing to keep the current password.</p>
+          <label class="checkbox"><input name="active" type="checkbox" checked> Active</label>
+          <div><button type="submit">Save staff account</button> <button type="button" class="secondary" data-reset="staff-form">Clear</button></div>
+        </form>
+      </section>
+      <section class="panel"><h2>Existing staff</h2><div id="staff-list" class="cards"></div></section>
+    </section>
+    <section id="view-refunds" hidden>
+      <section class="panel"><p class="eyebrow">ADMINISTRATION</p><h1>Cancellation &amp; refunds</h1>
+        <p>Full refunds only. First cancel an unredeemed voucher, then complete the refund outside this system and record it below. This system does not send money or verify the external refund.</p>
+        <div class="admin-grid">
+          <form id="cancel-form"><h3>1. Cancel voucher</h3>
+            <label>Voucher reference<input name="voucherReference" maxlength="120" required></label>
+            <label>Reason<input name="reason" minlength="5" maxlength="500" required></label>
+            <label class="checkbox"><input name="confirmedUndispensed" type="checkbox" required> I confirmed no fuel was dispensed</label>
+            <button type="submit">Cancel voucher</button>
+          </form>
+          <form id="refund-form"><h3>2. Record completed refund</h3>
+            <label>Order reference<input name="orderReference" maxlength="120" required></label>
+            <label>External refund reference<input name="externalReference" minlength="3" maxlength="120" required></label>
+            <label>Reason<input name="reason" minlength="5" maxlength="500" required></label>
+            <label class="checkbox"><input name="confirmedExternal" type="checkbox" required> The full refund was completed externally</label>
+            <button type="submit">Record full refund</button>
+          </form>
+        </div>
+      </section>
+      <section class="panel"><h2>Recorded external refunds</h2><div id="refund-list" class="cards"></div></section>
+    </section>
+    <section class="panel" id="view-audit" hidden><p class="eyebrow">ADMINISTRATION</p><h1>System audit log</h1><p>Latest 50 recorded administrative events.</p><div id="audit-list" class="cards"></div></section>
+    </main>
+  </div>
+  <footer id="app-footer" hidden><nav aria-label="Information"><a href="#about">About us</a> · <a href="#contact">Contact us</a> · <a href="/admin">Administrator sign in</a></nav><p>Prepaid Fuel Pilot · Online verification will be required for every redemption.</p></footer>
+</body>
+</html>

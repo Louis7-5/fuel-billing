@@ -1,0 +1,25 @@
+{
+  "name": "puma-prepaid-fuel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Responsive prepaid fuel pilot",
+  "scripts": {
+    "start": "node src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "create-admin": "node scripts/create-admin.js",
+    "create-attendant": "node scripts/create-attendant.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "docx": "^8.5.0",
+    "express": "^5.1.0",
+    "fflate": "^0.8.3",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.0",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4"
+  }
+}
